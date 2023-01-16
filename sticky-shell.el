@@ -82,7 +82,7 @@ or `eshell-previous-prompt'."
     (goto-char (point-max))
     (forward-line -1)
     (sticky-shell-previous-prompt 1)
-    (sticky-shell-current-line-trimmed)))
+    (sticky-shell--current-line-trimmed)))
 
 (defun sticky-shell-prompt-above-visible ()
   "Get the prompt above the top visible line in the current window.
@@ -91,7 +91,7 @@ This ensures that the prompt in the header corresponds to top output-line"
   (save-excursion
     (goto-char (window-start))
     (sticky-shell-previous-prompt 1)
-    (sticky-shell-current-line-trimmed)))
+    (sticky-shell--current-line-trimmed)))
 
 (defun sticky-shell-prompt-above-cursor ()
   "Get the prompt above the cursor's current line."
@@ -99,7 +99,7 @@ This ensures that the prompt in the header corresponds to top output-line"
   (save-excursion
     (move-beginning-of-line 1)
     (sticky-shell-previous-prompt 1)
-    (sticky-shell-current-line-trimmed)))
+    (sticky-shell--current-line-trimmed)))
 
 ;;;; shorten header
 (defun sticky-shell-fit-within-line (header)
