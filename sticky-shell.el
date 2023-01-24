@@ -26,6 +26,7 @@
 ;; This package provides a minor mode that creates a header in a shell buffer.
 ;; The header shows a previous prompt according to the customizable value of
 ;; `sticky-shell-get-prompt'.
+;;
 ;; This is most useful when working with many lines of output:
 ;; you can ensure that the command corresponding to the top output-line
 ;; is always visible by setting `sticky-shell-get-prompt' to
