@@ -105,6 +105,17 @@ See the functions' own documentation for more info"
   :group 'sticky-shell
   :type 'plist)
 
+;;;###autoload
+(defun sticky-shell-add-supported-mode (mode previous-prompt-function)
+  "Make PREVIOUS-PROMPT-FUNCTION the default function to get the prompt in MODE.
+Do this by modifying the p-list `sticky-shell-supported-modes'.
+PREVIOUS-PROMPT-FUNCTION should be a way to obtain the prompt before the current
+one in a shell/terminal."
+  (setq sticky-shell-supported-modes
+	(plist-put sticky-shell-supported-modes
+		   mode
+		   previous-prompt-function)))
+
 (defvar sticky-shell-previous-prompt-function
   #'comint-previous-prompt
   "Variable storing the function called to retrieve the previous propmt.
