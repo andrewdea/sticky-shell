@@ -228,7 +228,10 @@ if you want your header to default to shortened."
   "Recursively iterate through ITER-MODES, a plist of (mode:
 previous-prompt-function) until you find a mode that the current mode
   derives from.  Return the previous-prompt function for that mode.
-If not found, default to `comint-previous-prompt'."
+If not found, default to `comint-previous-prompt'.
+NOTE that this function runs when the mode is set:
+if `sticky-shell-supported-modes' is modified while the mode is active, the
+  change won't take affect until the mode is disabled and re-enabled."
   (if (not iter-modes)
       #'comint-previous-prompt
     (if (derived-mode-p (car iter-modes))
@@ -245,7 +248,7 @@ Which prompt to pick depends on the value of `sticky-shell-get-prompt'."
   :lighter nil
   (if sticky-shell-mode
       (setq-local header-line-format
-                  '(:eval ; question: why do we use :eval instead of `eval' here??
+                  '(:eval
                     (funcall sticky-shell-get-prompt))
                   ;; the function we use to get the previous prompt
                   ;; depends on the current mode:

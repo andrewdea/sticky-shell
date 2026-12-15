@@ -40,7 +40,7 @@ Then:
 You can install and configure with [[https://github.com/jwiegley/use-package][use-package]]:
     #+begin_src emacs-lisp
       (use-package sticky-shell
-        :ensure t ; install
+        :ensure t ; install (only needs to run the first time)
         ;; add your customization here
         )
      #+end_src
@@ -55,11 +55,11 @@ The customizable variables are:
    (see the functions' doc strings for a detailed explanation)
 
    You can also write your own function and assign it to this variable.
- - =sticky-shell-supported-modes= a property list of modes.
+ - =sticky-shell-supported-modes=: a property list of modes.
    Each mode is associated with the function needed to navigate to a previous prompt. For example =('eshell-mode #'eshell-previous-prompt)=.
    =sticky-shell= provides the convenience function =sticky-shell-add-supported-mode= to easily modify this property list.
 
-   You can implement support for additional modes and modify this list. Your choice of =sticky-shell-get-prompt= will then use this =*-previous-prompt= function to retrieve the correct prompt.
+   When you implement support for additional modes and modify this list, your choice of =sticky-shell-get-prompt= will then use this =*-previous-prompt= function to retrieve the correct prompt.
 
 
 * Shorten header
