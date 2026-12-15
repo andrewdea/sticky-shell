@@ -101,7 +101,7 @@ This list is checked by `sticky-shell-mode' when setting the value of
 `sticky-shell-previous-prompt-function'.
 Note that some of these functions, like `vterm-previous-prompt',
 require you to set the prompt's regexp first.
-See the functions' own documentation for more info"
+See those functions' own documentation for more info"
   :group 'sticky-shell
   :type 'plist)
 
